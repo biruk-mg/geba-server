@@ -13,6 +13,7 @@ const PLANS = [
 const db = new pg.Pool({ connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } });
 await db.query(`
   create table if not exists devices(id text primary key, expires_at timestamptz not null);
+  alter table devices add column if not exists trial boolean not null default false;
   create table if not exists config(k text primary key, v text);
   create table if not exists blocked_devices(id text primary key);
   create table if not exists payments(tx_ref text primary key, device_id text not null, plan text not null,
@@ -30,10 +31,9 @@ async function control(id, v) {
            message: c.message || "", updateUrl: c.updateUrl || "" };
 }
 
-async function expiry(id) {
-  await db.query("insert into devices(id, expires_at) values($1, now() + $2::int * interval '1 day') on conflict do nothing", [id, TRIAL_DAYS]);
-  const r = await db.query("select extract(epoch from expires_at) * 1000 as e from devices where id=$1", [id]);
-  return Math.floor(Number(r.rows[0].e));
+async function expiry(id) { // exp = 0 means the trial was never started
+  const r = await db.query("select extract(epoch from expires_at) * 1000 as e, trial from devices where id=$1", [id]);
+  return r.rowCount ? { exp: Math.floor(Number(r.rows[0].e)), trial: r.rows[0].trial } : { exp: 0, trial: false };
 }
 
 // Verify with Chapa, then give value exactly once.
@@ -52,7 +52,7 @@ async function settle(tx) {
   const plan = PLANS.find((x) => x.id === p.plan);
   await db.query(
     `insert into devices(id, expires_at) values($1, now() + $2::int * interval '1 day')
-     on conflict (id) do update set expires_at = greatest(devices.expires_at, now()) + $2::int * interval '1 day'`,
+     on conflict (id) do update set expires_at = greatest(devices.expires_at, now()) + $2::int * interval '1 day', trial = false`,
     [p.device_id, plan.days]);
 }
 
@@ -65,7 +65,8 @@ app.get("/status/:id", async (req, res) => {
     if (!okId(id)) return res.sendStatus(400);
     const pend = await db.query("select tx_ref from payments where device_id=$1 and not paid order by created desc limit 3", [id]);
     for (const r of pend.rows) await settle(r.tx_ref);
-    res.json({ now: Date.now(), expiresAt: await expiry(id), plans: PLANS, mode: PAYMENT_MODE, payNumber: PAY_NUMBER, ...(await control(id, Number(req.query.v) || 0)) });
+    const ex = await expiry(id);
+    res.json({ now: Date.now(), expiresAt: ex.exp, trial: ex.trial, plans: PLANS, mode: PAYMENT_MODE, payNumber: PAY_NUMBER, ...(await control(id, Number(req.query.v) || 0)) });
   } catch (e) { console.error(e); res.sendStatus(500); }
 });
 
@@ -97,6 +98,17 @@ app.post("/pay", async (req, res) => {
 // Chapa hits these; neither is trusted. settle() always re-verifies with Chapa.
 app.get("/chapa/callback", async (req, res) => { await settle(req.query.trx_ref || req.query.tx_ref).catch(console.error); res.sendStatus(200); });
 app.post("/chapa/webhook", async (req, res) => { await settle(req.body?.tx_ref).catch(console.error); res.sendStatus(200); });
+// The crew taps "Start my 7-day trial" in the app.
+app.post("/trial", async (req, res) => {
+  try {
+    const id = req.body?.deviceId;
+    if (!okId(id)) return res.sendStatus(400);
+    if ((await control(id, 1e9)).blocked) return res.sendStatus(403);
+    await db.query("insert into devices(id, expires_at, trial) values($1, now() + $2::int * interval '1 day', true) on conflict do nothing", [id, TRIAL_DAYS]);
+    res.json({ ok: true });
+  } catch (e) { console.error(e); res.sendStatus(500); }
+});
+
 // ---- manual mode ----
 const TX = /^[A-Z0-9]{6,24}$/;
 // Your collector phone (Geba in collector mode) posts each "money received" message here.
@@ -128,7 +140,7 @@ app.post("/redeem", async (req, res) => {
     if (!plan) { await db.query("update received set used=false where tx=$1", [tx]); return res.sendStatus(402); }
     await db.query(
       `insert into devices(id, expires_at) values($1, now() + $2::int * interval '1 day')
-       on conflict (id) do update set expires_at = greatest(devices.expires_at, now()) + $2::int * interval '1 day'`,
+       on conflict (id) do update set expires_at = greatest(devices.expires_at, now()) + $2::int * interval '1 day', trial = false`,
       [deviceId, plan.days]);
     res.json({ ok: true, plan: plan.id });
   } catch (e) { console.error(e); res.sendStatus(500); }
