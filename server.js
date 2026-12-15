@@ -1,6 +1,7 @@
 import express from "express";
 import pg from "pg";
 import crypto from "crypto";
+import fs from "fs";
 
 const { CHAPA_SECRET_KEY, DATABASE_URL, PUBLIC_URL, TRIAL_DAYS = "7", PAYMENT_MODE = "chapa", COLLECTOR_KEY, PAY_NUMBER = "", ADMIN_KEY } = process.env;
 // PAYMENT_MODE: "chapa" (checkout) or "manual" (crew pays PAY_NUMBER, then types the transaction number)
@@ -22,7 +23,9 @@ await db.query(`
   create table if not exists blocked_phones(phone text primary key);
   create table if not exists payments(tx_ref text primary key, device_id text not null, plan text not null,
     amount numeric not null, paid boolean not null default false, created timestamptz not null default now());
-  create table if not exists received(tx text primary key, amount numeric not null, name text, used boolean not null default false, created timestamptz not null default now());`);
+  create table if not exists received(tx text primary key, amount numeric not null, name text, used boolean not null default false, created timestamptz not null default now());
+  create table if not exists ledger(id bigserial primary key, phone text not null, source text not null, tx text, amount numeric not null, plan text, created timestamptz not null default now());
+  alter table accounts add column if not exists last_seen timestamptz;`);
 
 const okId = (s) => /^[\w-]{8,64}$/.test(s || "");
 // Ethiopian mobile numbers: 09xxxxxxxx, 07xxxxxxxx, 9xxxxxxxx, +2519xxxxxxxx -> 2519xxxxxxxx
@@ -77,6 +80,7 @@ async function settle(tx) {
   const u = await db.query("update payments set paid=true where tx_ref=$1 and paid=false", [tx]);
   if (!u.rowCount) return;
   await addDays(p.device_id, PLANS.find((x) => x.id === p.plan).days, true);
+  await db.query("insert into ledger(phone, source, tx, amount, plan) values($1,'chapa',$2,$3,$4)", [p.device_id, tx, p.amount, p.plan]);
 }
 
 const app = express();
@@ -89,6 +93,7 @@ app.get("/status", async (req, res) => {
     const pend = await db.query("select tx_ref from payments where device_id=$1 and not paid order by created desc limit 3", [phone]);
     for (const r of pend.rows) await settle(r.tx_ref);
     const ex = await expiry(phone);
+    if (ex.exp > 0) await db.query("update accounts set last_seen=now() where phone=$1", [phone]);
     let ctl = await control(phone, Number(req.query.v) || 0);
     if (ex.exp > 0 && !(await regDevice(phone, dev)))
       ctl = { ...ctl, blocked: true, reason: "devices", message: "This number is already used on 2 phones. Please call us." };
@@ -173,6 +178,7 @@ app.post("/redeem", async (req, res) => {
     const plan = [...PLANS].reverse().find((p) => p.price <= amt);  // biggest plan the amount covers
     if (!plan) { await db.query("update received set used=false where tx=$1", [tx]); return res.sendStatus(402); }
     await addDays(phone, plan.days, true);
+    await db.query("insert into ledger(phone, source, tx, amount, plan) values($1,'manual',$2,$3,$4)", [phone, tx, amt, plan.id]);
     res.json({ ok: true, plan: plan.id });
   } catch (e) { console.error(e); res.sendStatus(500); }
 });
@@ -196,7 +202,11 @@ app.get("/admin/api/summary", admin, async (_q, res) => {
     paid: await q("select count(*)::int as payments, coalesce(sum(amount),0)::float as birr from payments where paid"),
     manualReceived: await q("select count(*)::int as total, count(*) filter (where not used)::int as unused, count(*) filter (where used)::int as redeemed from received"),
     config: Object.fromEntries((await db.query("select k, v from config")).rows.map((r) => [r.k, r.v])),
-    blockedNumbers: (await db.query("select phone from blocked_phones")).rows.map((r) => r.phone.slice(0, 5) + "…" + r.phone.slice(-3)),
+    money: await q(`select
+      coalesce(sum(amount) filter (where created >= date_trunc('day', now() at time zone 'Africa/Addis_Ababa') at time zone 'Africa/Addis_Ababa'),0)::float as today,
+      coalesce(sum(amount) filter (where created >= date_trunc('month', now() at time zone 'Africa/Addis_Ababa') at time zone 'Africa/Addis_Ababa'),0)::float as month,
+      coalesce(sum(amount),0)::float as total from ledger`),
+    blockedNumbers: (await db.query("select phone from blocked_phones")).rows.map((r) => r.phone),
   });
 });
 app.post("/admin/api/config", admin, async (req, res) => {
@@ -211,21 +221,35 @@ app.post("/admin/api/device", admin, async (req, res) => {
   if (Number(req.body.grantDays) > 0) await addDays(phone, Math.floor(Number(req.body.grantDays)), false); // also creates the account if new
   res.json({ ok: true });
 });
-const ADMIN_HTML = `<meta name=viewport content="width=device-width"><body style="font-family:sans-serif;max-width:480px;margin:20px auto;padding:0 12px">
-<h2>Geba admin</h2><input id=k type=password placeholder="admin key" style="width:100%"><pre id=s></pre>
-<p><button onclick="go('/config',{paused:'1'})" style="background:#c00;color:#fff">PAUSE EVERYONE</button> <button onclick="go('/config',{paused:'0'})">Resume</button></p>
-<p>Message to crews<br><input id=m style="width:100%"><br>Update link (APK)<br><input id=u style="width:100%"><br>Block versions below <input id=v type=number style="width:70px"> <button onclick="cfg()">Save</button></p>
-<p>Crew telebirr number (full, or last 6+ digits)<br><input id=d style="width:100%"><br><button onclick="dev({blocked:true})">Block</button> <button onclick="dev({blocked:false})">Unblock</button>
- Give <input id=g type=number value=1 style="width:50px"> days <button onclick="dev({grantDays:+g.value})">Give time</button></p>
-<script>
-k.value=sessionStorage.k||"";
-async function api(p,b){sessionStorage.k=k.value;const r=await fetch("/admin/api"+p,{method:b?"POST":"GET",headers:{"x-admin-key":k.value,"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined});if(!r.ok){alert("Error "+r.status);return null}return r.headers.get("content-type").includes("json")?r.json():null}
-async function sum(){const j=await api("/summary");if(j)s.textContent=JSON.stringify(j,null,1)}
-async function go(p,b){await api(p,b);sum()}
-function cfg(){go("/config",{message:m.value,updateUrl:u.value,minVersion:v.value||0})}
-function dev(x){go("/device",Object.assign({phone:d.value},x))}
-if(k.value)sum();
-</script>`;
+app.get("/admin/api/accounts", admin, async (req, res) => {
+  const q = String(req.query.q || "").replace(/\D/g, "");
+  const r = await db.query(
+    `select a.phone, floor(extract(epoch from a.expires_at) * 1000)::float8 as exp, a.trial,
+       floor(extract(epoch from a.created) * 1000)::float8 as created, floor(extract(epoch from a.last_seen) * 1000)::float8 as last_seen,
+       (select count(*) from account_devices d where d.phone = a.phone)::int as phones,
+       exists(select 1 from blocked_phones b where b.phone = a.phone) as blocked,
+       (select coalesce(sum(amount), 0) from ledger l where l.phone = a.phone)::float8 as paid
+     from accounts a where ($1 = '' or a.phone like '%' || $1) order by a.created desc limit 300`, [q]);
+  res.json({ now: Date.now(), rows: r.rows });
+});
+app.get("/admin/api/payments", admin, async (_q, res) => {
+  const paid = await db.query("select phone, source, tx, amount::float8 as amount, plan, floor(extract(epoch from created) * 1000)::float8 as at from ledger order by id desc limit 200");
+  const unclaimed = await db.query("select tx, amount::float8 as amount, name, floor(extract(epoch from created) * 1000)::float8 as at from received where not used order by created desc limit 100");
+  res.json({ now: Date.now(), paid: paid.rows, unclaimed: unclaimed.rows });
+});
+// Money your collector phone received that nobody claimed yet: give it to a crew by hand.
+app.post("/admin/api/assign", admin, async (req, res) => {
+  const phone = await findPhone(req.body?.phone), tx = String(req.body?.tx || "").toUpperCase();
+  if (!phone) return res.status(404).json({ error: "number not found (type the full number)" });
+  const r = await db.query("update received set used=true where tx=$1 and not used returning amount", [tx]);
+  if (!r.rowCount) return res.status(404).json({ error: "payment not found or already used" });
+  const amt = Number(r.rows[0].amount), plan = [...PLANS].reverse().find((p) => p.price <= amt);
+  if (!plan) { await db.query("update received set used=false where tx=$1", [tx]); return res.status(402).json({ error: "amount is below the cheapest plan" }); }
+  await addDays(phone, plan.days, true);
+  await db.query("insert into ledger(phone, source, tx, amount, plan) values($1,'admin',$2,$3,$4)", [phone, tx, amt, plan.id]);
+  res.json({ ok: true, plan: plan.id });
+});
+const ADMIN_HTML = fs.readFileSync(new URL("./admin.html", import.meta.url), "utf8");
 app.get("/admin", (_q, res) => res.send(ADMIN_HTML));
 
 app.get("/done", (_q, res) => res.send("<meta name=viewport content='width=device-width'><body style='font-family:sans-serif;text-align:center;padding:40px'><h1>ተከፍሏል ✓</h1><p>Go back to the Geba app.</p>"));

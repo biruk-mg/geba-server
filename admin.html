@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geba admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}[multiple],[type=date],[type=datetime-local],[type=email],[type=month],[type=number],[type=password],[type=search],[type=tel],[type=text],[type=time],[type=url],[type=week],input:where(:not([type])),select,textarea{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0;padding:.5rem .75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000}[multiple]:focus,[type=date]:focus,[type=datetime-local]:focus,[type=email]:focus,[type=month]:focus,[type=number]:focus,[type=password]:focus,[type=search]:focus,[type=tel]:focus,[type=text]:focus,[type=time]:focus,[type=url]:focus,[type=week]:focus,input:where(:not([type])):focus,select:focus,textarea:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);border-color:#2563eb}input::-moz-placeholder,textarea::-moz-placeholder{color:#6b7280;opacity:1}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-meridiem-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-year-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");background-position:right .5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}[multiple],[size]:where(select:not([size="1"])){background-image:none;background-position:0 0;background-repeat:unset;background-size:initial;padding-right:.75rem;-webkit-print-color-adjust:unset;print-color-adjust:unset}[type=checkbox],[type=radio]{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;-moz-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}[type=checkbox]{border-radius:0}[type=radio]{border-radius:100%}[type=checkbox]:focus,[type=radio]:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}[type=checkbox]:checked,[type=radio]:checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}[type=checkbox]:checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0'/%3E%3C/svg%3E")}@media (forced-colors:active) {[type=checkbox]:checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=radio]:checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3C/svg%3E")}@media (forced-colors:active) {[type=radio]:checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=checkbox]:checked:focus,[type=checkbox]:checked:hover,[type=radio]:checked:focus,[type=radio]:checked:hover{border-color:transparent;background-color:currentColor}[type=checkbox]:indeterminate{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3E%3C/svg%3E");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}@media (forced-colors:active) {[type=checkbox]:indeterminate{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}[type=checkbox]:indeterminate:focus,[type=checkbox]:indeterminate:hover{border-color:transparent;background-color:currentColor}[type=file]{background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}[type=file]:focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.top-0{top:0}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-gutter-xs{margin-bottom:4px}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2{height:.5rem}.min-h-\[44px\]{min-height:44px}.min-h-\[52px\]{min-height:52px}.min-h-screen{min-height:100vh}.w-2{width:.5rem}.w-32{width:8rem}.w-full{width:100%}.max-w-\[1100px\]{max-width:1100px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-gutter-lg{gap:16px}.gap-gutter-md{gap:12px}.gap-gutter-sm{gap:8px}.gap-gutter-xl{gap:24px}.gap-gutter-xs{gap:4px}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-light-outline-variant>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(229 231 235/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded{border-radius:8px}.rounded-full{border-radius:9999px}.rounded-md{border-radius:12px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-light-error{--tw-border-opacity:1;border-color:rgb(185 28 28/var(--tw-border-opacity,1))}.border-light-inverse-surface{--tw-border-opacity:1;border-color:rgb(17 24 39/var(--tw-border-opacity,1))}.border-light-outline-variant{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.bg-active-container{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.bg-light-background{--tw-bg-opacity:1;background-color:rgb(248 249 250/var(--tw-bg-opacity,1))}.bg-light-error{--tw-bg-opacity:1;background-color:rgb(185 28 28/var(--tw-bg-opacity,1))}.bg-light-error-container{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-light-inverse-surface{--tw-bg-opacity:1;background-color:rgb(17 24 39/var(--tw-bg-opacity,1))}.bg-light-on-surface-variant{--tw-bg-opacity:1;background-color:rgb(75 85 99/var(--tw-bg-opacity,1))}.bg-light-on-surface\/40{background-color:rgba(17,24,39,.4)}.bg-light-primary{--tw-bg-opacity:1;background-color:rgb(10 125 59/var(--tw-bg-opacity,1))}.bg-light-surface{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-light-surface-container{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.bg-light-surface-container-low{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.bg-trial-container{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-warning-container{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.p-gutter-lg{padding:16px}.p-gutter-xl{padding:24px}.px-gutter-lg{padding-left:16px;padding-right:16px}.px-gutter-md{padding-left:12px;padding-right:12px}.px-gutter-sm{padding-left:8px;padding-right:8px}.px-gutter-xl{padding-left:24px;padding-right:24px}.px-gutter-xs{padding-left:4px;padding-right:4px}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-gutter-lg{padding-top:16px;padding-bottom:16px}.py-gutter-md{padding-top:12px;padding-bottom:12px}.py-gutter-sm{padding-top:8px;padding-bottom:8px}.py-gutter-xl{padding-top:24px;padding-bottom:24px}.py-gutter-xs{padding-top:4px;padding-bottom:4px}.pt-gutter-md{padding-top:12px}.pt-gutter-sm{padding-top:8px}.pt-gutter-xs{padding-top:4px}.text-left{text-align:left}.text-center{text-align:center}.font-body,.font-headline,.font-label,.font-title{font-family:Inter,system-ui,sans-serif}.text-body-md{font-size:14px;line-height:20px;font-weight:400}.text-headline-md{font-size:24px;line-height:30px;letter-spacing:-.25px;font-weight:700}.text-label-md{font-size:13px;line-height:18px;font-weight:600}.text-label-sm{font-size:12px;line-height:16px;letter-spacing:.2px;font-weight:600}.text-title-lg{font-size:18px;line-height:24px;font-weight:600}.text-title-md{font-size:16px;line-height:22px;font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.text-light-error{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-light-inverse-on-surface{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-light-on-background{--tw-text-opacity:1;color:rgb(17 24 39/var(--tw-text-opacity,1))}.text-light-on-error{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-light-on-error-container{--tw-text-opacity:1;color:rgb(127 29 29/var(--tw-text-opacity,1))}.text-light-on-primary{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-light-on-surface{--tw-text-opacity:1;color:rgb(17 24 39/var(--tw-text-opacity,1))}.text-light-on-surface-variant{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-light-primary{--tw-text-opacity:1;color:rgb(10 125 59/var(--tw-text-opacity,1))}.text-on-active-container{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-on-trial-container{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-on-warning-container{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-trial{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-warning{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.hover\:bg-light-surface-container-low:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.focus\:border-light-inverse-surface:focus{--tw-border-opacity:1;border-color:rgb(17 24 39/var(--tw-border-opacity,1))}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.active\:opacity-80:active{opacity:.8}@media (min-width:768px){.md\:col-span-2{grid-column:span 2/span 2}.md\:w-32{width:8rem}.md\:w-44{width:11rem}.md\:w-52{width:13rem}.md\:w-auto{width:auto}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}}</style>
+</head>
+<body class="bg-light-background text-light-on-background antialiased font-body">
+<div class="min-h-screen flex flex-col">
+
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+  <div class="w-full max-w-[1100px] mx-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h1 class="font-headline text-title-lg text-light-on-surface">Geba admin</h1>
+        <span id="conn-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-light-on-surface-variant"></span><span>Not connected</span></span>
+      </div>
+      <form id="connect-form" class="flex items-center gap-gutter-sm w-full md:w-auto">
+        <label for="admin-key" class="sr-only">Admin key</label>
+        <input id="admin-key" type="password" autocomplete="off" placeholder="Admin key" class="min-h-[44px] flex-1 md:w-52 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md focus:border-light-inverse-surface focus:ring-0">
+        <button type="submit" class="min-h-[44px] px-gutter-lg rounded bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-md active:opacity-80">Connect</button>
+      </form>
+    </div>
+    <p id="auth-error" class="hidden font-body text-body-md text-light-error bg-light-error-container px-gutter-md py-gutter-sm rounded border border-light-error">Wrong admin key. Check your key and try again.</p>
+    <nav id="tabs" aria-label="Admin sections" class="flex items-center gap-gutter-lg overflow-x-auto border-t border-light-outline-variant pt-gutter-xs">
+      <button type="button" data-t="over" class="tab min-h-[44px] inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap">Overview</button>
+      <button type="button" data-t="crews" class="tab min-h-[44px] inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap">Crews</button>
+      <button type="button" data-t="pay" class="tab min-h-[44px] inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap">Payments</button>
+      <button type="button" data-t="ctl" class="tab min-h-[44px] inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant font-label text-label-md whitespace-nowrap">Control</button>
+    </nav>
+  </div>
+</header>
+
+<main class="w-full max-w-[1100px] mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+<!-- OVERVIEW -->
+<div id="t-over" class="flex flex-col gap-gutter-xl">
+  <section aria-label="Key metrics" id="cards" class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md"></section>
+  <section aria-label="Service status" class="p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-lg">
+    <div class="flex items-center justify-between gap-gutter-md"><h2 class="font-title text-title-lg text-light-on-surface">Service</h2><span id="svc-pill"></span></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+      <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant">Minimum app build</span><p id="svc-build" class="font-title text-title-md text-light-on-surface tabular-nums">—</p></div>
+      <div class="flex flex-col gap-gutter-xs md:col-span-2"><span class="font-label text-label-sm text-light-on-surface-variant">Current message to crews</span><p id="svc-msg" class="font-body text-body-md text-light-on-surface break-words">—</p></div>
+    </div>
+    <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant"><span class="font-label text-label-sm text-light-on-surface-variant">Blocked numbers</span><div id="svc-blocked" class="flex flex-wrap gap-gutter-sm"></div></div>
+  </section>
+</div>
+
+<!-- CREWS -->
+<div id="t-crews" class="hidden flex flex-col gap-gutter-xl">
+  <section aria-label="Filter crews" class="flex flex-col md:flex-row gap-gutter-md">
+    <div class="flex-1"><label for="crew-search" class="sr-only">Search by last digits</label><input id="crew-search" type="search" inputmode="numeric" placeholder="Search last digits (e.g. 5678)" class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-inverse-surface focus:ring-0"></div>
+    <div class="flex items-center gap-gutter-sm">
+      <label for="crew-filter" class="sr-only">Filter status</label>
+      <select id="crew-filter" class="min-h-[44px] flex-1 md:w-44 px-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-inverse-surface focus:ring-0"><option value="all">All</option><option value="active">Active (paid)</option><option value="trial">On trial</option><option value="expired">Expired</option><option value="blocked">Blocked</option></select>
+      <button type="button" id="crew-refresh" class="min-h-[44px] px-gutter-lg rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Refresh</button>
+    </div>
+  </section>
+  <section class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+    <div id="crews-loading" class="hidden px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant font-body text-body-md text-light-on-surface-variant">Loading crews…</div>
+    <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+      <thead><tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Number</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Status</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Ends</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Phones</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Last seen</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Paid</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Actions</th>
+      </tr></thead>
+      <tbody id="crews-tbody" class="divide-y divide-light-outline-variant"></tbody>
+    </table></div>
+    <div id="crews-empty" class="hidden px-gutter-lg py-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">No crews match this filter.</div>
+  </section>
+  <section aria-label="Add a crew by hand" class="p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-md">
+    <h2 class="font-title text-title-lg text-light-on-surface">Add a crew by hand</h2>
+    <form id="add-form" class="flex flex-col md:flex-row gap-gutter-md">
+      <div class="flex-1"><label for="manual-phone" class="sr-only">Phone number</label><input id="manual-phone" type="tel" inputmode="numeric" placeholder="0912345678" class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums"></div>
+      <div class="w-full md:w-32"><label for="manual-days" class="sr-only">Days</label><input id="manual-days" type="number" min="1" value="7" placeholder="Days" class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums"></div>
+      <button type="submit" class="min-h-[44px] px-gutter-xl rounded bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-md">Add</button>
+    </form>
+    <p class="font-body text-body-md text-light-on-surface-variant">Creates the number with free days, or extends it, without waiting for a payment. Use it when a crew is refused a trial or paid outside the app.</p>
+  </section>
+</div>
+
+<!-- PAYMENTS -->
+<div id="t-pay" class="hidden flex flex-col gap-gutter-xl">
+  <section class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+    <div class="px-gutter-lg py-gutter-lg border-b border-light-outline-variant flex flex-col gap-gutter-xs"><h2 class="font-title text-title-lg text-light-on-surface">Unclaimed money</h2><p class="font-body text-body-md text-light-on-surface-variant">received on your collector phone, nobody typed its code yet</p></div>
+    <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+      <thead><tr class="border-b border-light-outline-variant bg-light-surface-container-low"><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">When</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Amount</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">From</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Transaction code</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Action</th></tr></thead>
+      <tbody id="unclaimed-tbody" class="divide-y divide-light-outline-variant"></tbody>
+    </table></div>
+    <div id="unclaimed-empty" class="hidden px-gutter-lg py-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">Nothing waiting.</div>
+  </section>
+  <section class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+    <div class="px-gutter-lg py-gutter-lg border-b border-light-outline-variant"><h2 class="font-title text-title-lg text-light-on-surface">Paid</h2></div>
+    <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+      <thead><tr class="border-b border-light-outline-variant bg-light-surface-container-low"><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">When</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Number</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Amount</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Plan</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">How</th><th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Transaction code</th></tr></thead>
+      <tbody id="paid-tbody" class="divide-y divide-light-outline-variant"></tbody>
+    </table></div>
+    <div id="paid-empty" class="hidden px-gutter-lg py-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">No paid transactions yet.</div>
+  </section>
+</div>
+
+<!-- CONTROL -->
+<div id="t-ctl" class="hidden flex flex-col gap-gutter-xl">
+  <section class="p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-lg text-light-on-surface">Everyone</h2><p class="font-body text-body-md text-light-on-surface-variant">All crew phones go silent within about a minute when paused.</p></div>
+    <div class="flex flex-col md:flex-row gap-gutter-md">
+      <button type="button" id="pause-btn" class="min-h-[52px] flex-1 px-gutter-xl rounded bg-light-error text-light-on-error font-label text-label-md">PAUSE EVERYONE</button>
+      <button type="button" id="resume-btn" class="min-h-[52px] md:w-44 px-gutter-xl rounded border border-light-outline-variant bg-light-surface-container text-light-on-surface font-label text-label-md">Resume</button>
+    </div>
+  </section>
+  <section class="p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-lg">
+    <h2 class="font-title text-title-lg text-light-on-surface">Message and updates</h2>
+    <form id="cfg-form" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs"><label for="crew-message" class="font-label text-label-sm text-light-on-surface-variant">Message to crews</label><input id="crew-message" type="text" class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-inverse-surface focus:ring-0"></div>
+      <div class="flex flex-col gap-gutter-xs"><label for="apk-link" class="font-label text-label-sm text-light-on-surface-variant">Update link (APK)</label><input id="apk-link" type="url" placeholder="https://" class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-inverse-surface focus:ring-0"></div>
+      <div class="flex flex-col gap-gutter-xs"><label for="min-build" class="font-label text-label-sm text-light-on-surface-variant">Block app versions below</label><input id="min-build" type="number" min="0" class="w-32 min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums focus:border-light-inverse-surface focus:ring-0"></div>
+      <div class="pt-gutter-sm"><button type="submit" class="w-full md:w-auto min-h-[44px] px-gutter-xl rounded bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-md">Save</button></div>
+    </form>
+  </section>
+</div>
+
+</main>
+
+<!-- MODALS -->
+<div id="modal-pause" class="modal hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-lg"><div class="w-full max-w-sm p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-lg">
+  <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-lg text-light-on-surface">Pause everyone?</h3><p class="font-body text-body-md text-light-on-surface-variant">All crew phones will stop announcing payments within about a minute.</p></div>
+  <div class="flex items-center justify-end gap-gutter-sm"><button type="button" data-close class="min-h-[44px] px-gutter-lg rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md">Cancel</button><button type="button" id="pause-confirm" class="min-h-[44px] px-gutter-lg rounded bg-light-error text-light-on-error font-label text-label-md">Pause</button></div></div></div>
+
+<div id="modal-days" class="modal hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-lg"><div class="w-full max-w-sm p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-lg">
+  <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-lg text-light-on-surface">Give days</h3><p id="days-target" class="font-body text-body-md text-light-on-surface-variant tabular-nums"></p></div>
+  <div><label for="days-input" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Days to add</label><input id="days-input" type="number" min="1" value="7" class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums"></div>
+  <div class="flex items-center justify-end gap-gutter-sm"><button type="button" data-close class="min-h-[44px] px-gutter-lg rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md">Cancel</button><button type="button" id="days-confirm" class="min-h-[44px] px-gutter-lg rounded bg-light-primary text-light-on-primary font-label text-label-md">Give days</button></div></div></div>
+
+<div id="modal-block" class="modal hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-lg"><div class="w-full max-w-sm p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-lg">
+  <div class="flex flex-col gap-gutter-xs"><h3 id="block-title" class="font-title text-title-lg text-light-on-surface">Block crew?</h3><p id="block-target" class="font-body text-body-md text-light-on-surface-variant tabular-nums"></p></div>
+  <div class="flex items-center justify-end gap-gutter-sm"><button type="button" data-close class="min-h-[44px] px-gutter-lg rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md">Cancel</button><button type="button" id="block-confirm" class="min-h-[44px] px-gutter-lg rounded bg-light-error text-light-on-error font-label text-label-md">Block</button></div></div></div>
+
+<div id="modal-give" class="modal hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-lg"><div class="w-full max-w-sm p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-lg">
+  <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-lg text-light-on-surface">Give payment to crew</h3><p id="give-code" class="font-body text-body-md text-light-on-surface-variant tabular-nums"></p></div>
+  <div><label for="give-phone" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Crew phone number</label><input id="give-phone" type="tel" inputmode="numeric" placeholder="0912345678" class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums"></div>
+  <div class="flex items-center justify-end gap-gutter-sm"><button type="button" data-close class="min-h-[44px] px-gutter-lg rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md">Cancel</button><button type="button" id="give-confirm" class="min-h-[44px] px-gutter-lg rounded bg-light-primary text-light-on-primary font-label text-label-md">Give</button></div></div></div>
+
+<div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-md rounded-md bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-md"></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var TZ = "Africa/Addis_Ababa", DAY = 86400000, state = { rows: [], now: Date.now() }, pending = null;
+  var TH_ON = "border-light-inverse-surface text-light-on-surface", TH_OFF = "border-transparent text-light-on-surface-variant";
+  var TD = "px-gutter-lg py-gutter-md whitespace-nowrap ";
+  var PILL = "inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm tabular-nums ";
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function toast(t) { var m = $("toast"); m.textContent = t; m.classList.remove("hidden"); clearTimeout(toast.t); toast.t = setTimeout(function () { m.classList.add("hidden"); }, 2400); }
+  function fmt(ms) { return ms ? new Date(ms).toLocaleString("en-GB", { timeZone: TZ, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—"; }
+  function ago(ms, now) { if (!ms) return "never"; var d = now - ms; if (d < 90000) return "just now"; if (d < 3600000) return Math.round(d / 60000) + " min ago"; if (d < DAY) return Math.round(d / 3600000) + " h ago"; return Math.round(d / DAY) + " d ago"; }
+  function phone(p) { return "0" + String(p).slice(3); }
+  function money(n) { return Math.round(n).toLocaleString("en-US") + " birr"; }
+  function setConn(ok) {
+    var b = $("conn-badge");
+    if (ok) { b.className = "inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-active-container text-on-active-container font-label text-label-sm"; b.innerHTML = '<span class="w-2 h-2 rounded-full bg-light-primary"></span><span>Connected</span>'; $("auth-error").classList.add("hidden"); }
+    else { b.className = "inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm"; b.innerHTML = '<span class="w-2 h-2 rounded-full bg-light-error"></span><span>Disconnected</span>'; }
+  }
+  async function api(path, body) {
+    var key = $("admin-key").value; sessionStorage.k = key;
+    var r;
+    try { r = await fetch("/admin/api" + path, { method: body ? "POST" : "GET", headers: { "x-admin-key": key, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); }
+    catch (e) { toast("Could not reach the server"); return null; }
+    var j = null; try { j = await r.json(); } catch (e) {}
+    if (r.status === 401) { setConn(false); $("auth-error").classList.remove("hidden"); return null; }
+    if (!r.ok) { toast((j && j.error) || ("Error " + r.status)); return null; }
+    setConn(true); return j || { ok: true };
+  }
+
+  function stat(label, value, cls) { return '<article class="p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-light-on-surface-variant">' + esc(label) + '</span><p class="font-headline text-headline-md ' + cls + ' tabular-nums">' + esc(value) + "</p></article>"; }
+  async function overview() {
+    var s = await api("/summary"); if (!s) return;
+    var a = s.accounts || {}, m = s.money || {}, mr = s.manualReceived || {}, c = s.config || {};
+    $("cards").innerHTML =
+      stat("Crews", a.total || 0, "text-light-on-surface") + stat("Active now", a.active || 0, "text-light-primary") +
+      stat("On free trial", a.ontrial || 0, "text-trial") + stat("Expired", Math.max(0, (a.total || 0) - (a.active || 0)), "text-light-on-surface-variant") +
+      stat("Paid today", money(m.today || 0), "text-light-on-surface") + stat("Paid this month", money(m.month || 0), "text-light-on-surface") +
+      stat("Paid all time", money(m.total || 0), "text-light-on-surface") + stat("Unclaimed payments", mr.unused || 0, (mr.unused ? "text-warning" : "text-light-on-surface"));
+    $("svc-pill").innerHTML = c.paused === "1"
+      ? '<span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md">PAUSED</span>'
+      : '<span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-active-container text-on-active-container font-label text-label-md">Running</span>';
+    $("svc-build").textContent = c.minVersion && c.minVersion !== "0" ? "Build " + c.minVersion : "No minimum";
+    $("svc-msg").textContent = c.message || "No message";
+    var bl = s.blockedNumbers || [];
+    $("svc-blocked").innerHTML = bl.length ? bl.map(function (p) { return '<span class="px-gutter-md py-gutter-xs rounded bg-light-error-container text-light-on-error-container font-label text-label-md tabular-nums">' + esc(phone(p)) + "</span>"; }).join("") : '<span class="font-body text-body-md text-light-on-surface-variant">None</span>';
+    $("crew-message").value = c.message || ""; $("apk-link").value = c.updateUrl || ""; $("min-build").value = c.minVersion && c.minVersion !== "0" ? c.minVersion : "";
+  }
+
+  function status(a, now) {
+    if (a.blocked) return { k: "blocked", t: "Blocked", c: "bg-light-error-container text-light-on-error-container" };
+    if (a.exp <= now) return { k: "expired", t: "Expired", c: "bg-light-surface-container text-light-on-surface-variant" };
+    var d = Math.ceil((a.exp - now) / DAY);
+    return a.trial ? { k: "trial", t: "Trial · " + d + "d", c: "bg-trial-container text-on-trial-container" } : { k: "active", t: "Active · " + d + "d", c: "bg-active-container text-on-active-container" };
+  }
+  async function crews() {
+    $("crews-loading").classList.remove("hidden");
+    var j = await api("/accounts?q=" + encodeURIComponent($("crew-search").value.replace(/\D/g, "")));
+    $("crews-loading").classList.add("hidden");
+    if (!j) return; state = j; drawCrews();
+  }
+  function drawCrews() {
+    var f = $("crew-filter").value, now = state.now;
+    var rows = state.rows.filter(function (a) { return f === "all" || status(a, now).k === f; });
+    $("crews-tbody").innerHTML = rows.map(function (a) {
+      var st = status(a, now), p = esc(a.phone);
+      return "<tr>" +
+        '<td class="' + TD + 'font-title text-title-md text-light-on-surface tabular-nums">' + esc(phone(a.phone)) + "</td>" +
+        '<td class="' + TD + '"><span class="' + PILL + st.c + '">' + esc(st.t) + "</span></td>" +
+        '<td class="' + TD + 'font-body text-body-md text-light-on-surface-variant tabular-nums">' + esc(fmt(a.exp)) + "</td>" +
+        '<td class="' + TD + 'font-body text-body-md text-light-on-surface tabular-nums"><div class="inline-flex items-center gap-gutter-xs"><span>' + esc(a.phones) + "</span>" + (a.phones >= 2 ? '<span class="px-gutter-xs py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm">max</span>' : "") + "</div></td>" +
+        '<td class="' + TD + 'font-body text-body-md text-light-on-surface-variant">' + esc(ago(a.last_seen, now)) + "</td>" +
+        '<td class="' + TD + 'font-title text-title-md text-light-on-surface tabular-nums">' + esc(money(a.paid)) + "</td>" +
+        '<td class="' + TD + '"><div class="inline-flex items-center gap-gutter-sm">' +
+        '<button type="button" data-act="days" data-p="' + p + '" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm">+ days</button>' +
+        (a.blocked ? '<button type="button" data-act="unblock" data-p="' + p + '" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Unblock</button>'
+                   : '<button type="button" data-act="block" data-p="' + p + '" class="min-h-[44px] px-gutter-md rounded bg-light-error-container text-light-on-error-container font-label text-label-sm">Block</button>') +
+        "</div></td></tr>";
+    }).join("");
+    $("crews-empty").classList.toggle("hidden", rows.length > 0);
+  }
+
+  async function payments() {
+    var j = await api("/payments"); if (!j) return;
+    $("unclaimed-tbody").innerHTML = j.unclaimed.map(function (u) {
+      return "<tr>" +
+        '<td class="' + TD + 'font-body text-body-md text-light-on-surface-variant tabular-nums">' + esc(fmt(u.at)) + "</td>" +
+        '<td class="' + TD + 'font-title text-title-md text-light-on-surface tabular-nums">' + esc(money(u.amount)) + "</td>" +
+        '<td class="' + TD + 'font-body text-body-md text-light-on-surface">' + esc(u.name || "—") + "</td>" +
+        '<td class="' + TD + 'font-label text-label-md text-light-on-surface tabular-nums">' + esc(u.tx) + "</td>" +
+        '<td class="' + TD + '"><button type="button" data-act="give" data-tx="' + esc(u.tx) + '" data-amt="' + esc(money(u.amount)) + '" class="min-h-[44px] px-gutter-md rounded bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm">Give to…</button></td></tr>';
+    }).join("");
+    $("unclaimed-empty").classList.toggle("hidden", j.unclaimed.length > 0);
+    $("paid-tbody").innerHTML = j.paid.map(function (p) {
+      return "<tr>" +
+        '<td class="' + TD + 'font-body text-body-md text-light-on-surface-variant tabular-nums">' + esc(fmt(p.at)) + "</td>" +
+        '<td class="' + TD + 'font-title text-title-md text-light-on-surface tabular-nums">' + esc(phone(p.phone)) + "</td>" +
+        '<td class="' + TD + 'font-title text-title-md text-light-primary tabular-nums">' + esc(money(p.amount)) + "</td>" +
+        '<td class="' + TD + 'font-body text-body-md text-light-on-surface">' + esc(p.plan || "—") + "</td>" +
+        '<td class="' + TD + 'font-body text-body-md text-light-on-surface-variant">' + esc(p.source) + "</td>" +
+        '<td class="' + TD + 'font-label text-label-md text-light-on-surface tabular-nums">' + esc(p.tx || "—") + "</td></tr>";
+    }).join("");
+    $("paid-empty").classList.toggle("hidden", j.paid.length > 0);
+  }
+
+  var loaders = { over: overview, crews: crews, pay: payments, ctl: overview };
+  function paint(t) {
+    ["over", "crews", "pay", "ctl"].forEach(function (x) { $("t-" + x).classList.toggle("hidden", x !== t); });
+    Array.prototype.forEach.call($("tabs").children, function (b) {
+      var on = b.getAttribute("data-t") === t;
+      b.className = "tab min-h-[44px] inline-flex items-center border-b-2 font-label text-label-md whitespace-nowrap " + (on ? TH_ON : TH_OFF);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    sessionStorage.t = t;
+  }
+  function show(t) { paint(t); loaders[t](); }
+  function open(id) { $(id).classList.remove("hidden"); }
+  function closeModals() { Array.prototype.forEach.call(document.getElementsByClassName("modal"), function (m) { m.classList.add("hidden"); }); }
+
+  $("tabs").addEventListener("click", function (e) { var t = e.target.getAttribute && e.target.getAttribute("data-t"); if (t) show(t); });
+  $("connect-form").addEventListener("submit", function (e) { e.preventDefault(); show(sessionStorage.t || "over"); });
+  $("crew-refresh").onclick = crews; $("crew-filter").onchange = drawCrews;
+  var qt; $("crew-search").oninput = function () { clearTimeout(qt); qt = setTimeout(crews, 300); };
+  $("pause-btn").onclick = function () { open("modal-pause"); };
+  $("pause-confirm").onclick = async function () { closeModals(); if (await api("/config", { paused: "1" })) { toast("Paused everyone"); overview(); } };
+  $("resume-btn").onclick = async function () { if (await api("/config", { paused: "0" })) { toast("Resumed"); overview(); } };
+  $("cfg-form").onsubmit = async function (e) { e.preventDefault(); if (await api("/config", { message: $("crew-message").value, updateUrl: $("apk-link").value, minVersion: $("min-build").value || 0 })) { toast("Saved"); overview(); } };
+  $("add-form").onsubmit = async function (e) {
+    e.preventDefault(); var d = +$("manual-days").value; if (!(d > 0)) return toast("Days must be 1 or more");
+    if (await api("/device", { phone: $("manual-phone").value, grantDays: d })) { toast("Saved"); $("manual-phone").value = ""; crews(); }
+  };
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-close]")) return closeModals();
+    if (e.target.classList && e.target.classList.contains("modal")) return closeModals();
+    var b = e.target.closest && e.target.closest("button[data-act]"); if (!b) return;
+    var act = b.getAttribute("data-act"), p = b.getAttribute("data-p");
+    if (act === "days") { pending = { p: p }; $("days-target").textContent = phone(p); open("modal-days"); }
+    if (act === "block" || act === "unblock") {
+      var un = act === "unblock"; pending = { p: p, un: un };
+      $("block-title").textContent = un ? "Unblock crew?" : "Block crew?"; $("block-target").textContent = phone(p);
+      $("block-confirm").textContent = un ? "Unblock" : "Block"; open("modal-block");
+    }
+    if (act === "give") { pending = { tx: b.getAttribute("data-tx") }; $("give-code").textContent = pending.tx + " · " + b.getAttribute("data-amt"); $("give-phone").value = ""; open("modal-give"); }
+  });
+  $("days-confirm").onclick = async function () { var d = parseInt($("days-input").value, 10); if (!(d > 0)) return toast("Days must be 1 or more"); closeModals(); if (await api("/device", { phone: pending.p, grantDays: d })) { toast("Saved"); crews(); } };
+  $("block-confirm").onclick = async function () { closeModals(); if (await api("/device", { phone: pending.p, blocked: !pending.un })) { toast(pending.un ? "Unblocked" : "Blocked"); crews(); } };
+  $("give-confirm").onclick = async function () { var n = $("give-phone").value; if (!n) return toast("Type the crew's number"); if (await api("/assign", { tx: pending.tx, phone: n })) { closeModals(); toast("Saved"); payments(); } };
+
+  $("admin-key").value = sessionStorage.k || "";
+  if ($("admin-key").value) show(sessionStorage.t || "over"); else paint(sessionStorage.t || "over");
+})();
+</script>
+</body></html>
