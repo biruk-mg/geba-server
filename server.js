@@ -4,12 +4,16 @@ import crypto from "crypto";
 import fs from "fs";
 
 const { CHAPA_SECRET_KEY, DATABASE_URL, PUBLIC_URL, TRIAL_DAYS = "7", PAYMENT_MODE = "chapa", COLLECTOR_KEY, PAY_NUMBER = "", ADMIN_KEY } = process.env;
+// Receipt check: the crew's own 127 payment message carries a receipt link. RECEIPT_MODE = off | log | on.
+//   log (default): the server opens the receipt and records what it found, but still unlocks only from your collector phone.
+//   on: a receipt that passes every check unlocks the plan by itself.
+const { RECEIPT_MODE = "log", RECEIPT_BASE = "https://transactioninfo.ethiotelecom.et", RECEIVER_NAME = "", RECEIPT_REQUIRE_PAYER = "0" } = process.env;
 // PAYMENT_MODE: "chapa" (checkout) or "manual" (crew pays PAY_NUMBER, then types the transaction number)
 // Prices live here. Change and redeploy; the app reads them from /status.
 const PLANS = [
   { id: "day", label: "1 day", price: 20, days: 1 },
-  { id: "week", label: "1 week", price: 99, days: 7 },
-  { id: "month", label: "1 month", price: 349, days: 30 },
+  { id: "week", label: "1 week", price: 110, days: 7 },
+  { id: "month", label: "1 month", price: 350, days: 30 },
 ];
 const MAX_PHONES = 2; // phones allowed per telebirr number
 const local = /localhost|127\.0\.0\.1/.test(DATABASE_URL || "");
@@ -25,7 +29,11 @@ await db.query(`
     amount numeric not null, paid boolean not null default false, created timestamptz not null default now());
   create table if not exists received(tx text primary key, amount numeric not null, name text, used boolean not null default false, created timestamptz not null default now());
   create table if not exists ledger(id bigserial primary key, phone text not null, source text not null, tx text, amount numeric not null, plan text, created timestamptz not null default now());
-  alter table accounts add column if not exists last_seen timestamptz;`);
+  alter table accounts add column if not exists last_seen timestamptz;
+  create table if not exists receipt_checks(id bigserial primary key, tx text not null, phone text, at timestamptz not null default now(), http int, ok boolean not null default false,
+    code_found boolean, receiver_ok boolean, status_ok boolean, amount numeric, candidates text, snippet text, note text);
+  alter table receipt_checks add column if not exists payer_ok boolean;
+  alter table receipt_checks add column if not exists age_ok boolean;`);
 
 const okId = (s) => /^[\w-]{8,64}$/.test(s || "");
 // Ethiopian mobile numbers: 09xxxxxxxx, 07xxxxxxxx, 9xxxxxxxx, +2519xxxxxxxx -> 2519xxxxxxxx
@@ -81,6 +89,66 @@ async function settle(tx) {
   if (!u.rowCount) return;
   await addDays(p.device_id, PLANS.find((x) => x.id === p.plan).days, true);
   await db.query("insert into ledger(phone, source, tx, amount, plan) values($1,'chapa',$2,$3,$4)", [p.device_id, tx, p.amount, p.plan]);
+}
+
+// ---- receipt check ----
+// We never open a link the crew sends. We pull the transaction code out of it and build the official address ourselves.
+const CODE = /^[A-Z0-9]{8,24}$/;
+function codeFrom(tx, link) {
+  const m = String(link || "").match(/(?:receipt\/(?:view\?transactionno=)?|transactionno=|reference=)([A-Za-z0-9]{8,24})/i);
+  const c = (m ? m[1] : String(tx || "")).trim().toUpperCase();
+  return CODE.test(c) ? c : null;
+}
+function receiptText(html) {
+  return html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+}
+// Written against a real telebirr receipt ("Send Money to Registered Customer"). The page lists, in this order:
+//   Payer Name / Payer telebirr no. (2519****9368) / ... / Credited Party name / Credited party account no (2519****4719) / transaction status (Completed)
+//   then a table: Invoice No. | Payment date (17-12-2026 08:51:11) | Settled Amount (10 Birr), followed by fees and "Total Paid Amount".
+// The amount we trust is the SETTLED amount (what you receive); fees are paid on top by the crew. Any other layout fails closed and is logged.
+const ETH = "\\u1200-\\u137F";
+const grab = (text, re) => { const m = text.match(re); return m ? m[1].trim() : null; };
+function parseReceipt(text, code, phone) {
+  const mine4 = PAY_NUMBER.replace(/\D/g, "").slice(-4);
+  const payerNo = grab(text, /Payer telebirr no\.?\s*(\d{3,4}\*{2,}\d{4})/i);
+  const toNo = grab(text, /Credited party account no\.?\s*(\d{3,4}\*{2,}\d{4})/i);
+  const toName = grab(text, new RegExp("Credited Party name\\s+([^" + ETH + "]+?)\\s*(?:[" + ETH + "]|Credited party account)", "i"));
+  const status = grab(text, /transaction status\s+([A-Za-z]+)/i);
+  const row = text.match(/(\d{2})-(\d{2})-(\d{4})\s+(\d{2}):(\d{2}):(\d{2})\s+([0-9][0-9,]*(?:\.[0-9]+)?)\s*Birr/i);
+  const amount = row ? Number(row[7].replace(/,/g, "")) : null;
+  const paidAt = row ? Date.UTC(+row[3], +row[2] - 1, +row[1], +row[4] - 3, +row[5], +row[6]) : null; // receipt time is Addis Ababa (UTC+3)
+  const age = paidAt == null ? null : Date.now() - paidAt;
+  const nameTokens = RECEIVER_NAME.toLowerCase().split(/\s+/).filter(Boolean);
+  const nameOk = !nameTokens.length || (toName != null && nameTokens.every((t) => toName.toLowerCase().includes(t)));
+  const receiverOk = !!mine4 && !!toNo && toNo.endsWith(mine4) && nameOk;
+  const statusOk = !!status && /^(completed|success|successful)$/i.test(status);
+  const codeFound = text.toUpperCase().includes(code);
+  const ageOk = age != null && age > -86400000 && age < 7 * 86400000;
+  const payerOk = !!payerNo && !!phone && payerNo.endsWith(String(phone).slice(-4));
+  const structured = !!(toNo && status && row);
+  const ok = structured && codeFound && receiverOk && statusOk && ageOk && amount != null && (RECEIPT_REQUIRE_PAYER !== "1" || payerOk);
+  return { codeFound, receiverOk, statusOk, ageOk, payerOk, amount, ok,
+    candidates: structured ? `to ${toNo} ${toName || ""} · payer ${payerNo || "?"} · ${status}` : "" };
+}
+const recent = new Map(); // code -> { at, v }: do not hammer Ethio telecom while the app retries
+async function checkReceipt(code, phone) {
+  const hit = recent.get(code);
+  if (hit && Date.now() - hit.at < 60000) return hit.v;
+  if (recent.size > 2000) recent.clear();
+  let http = 0, text = "", note = "";
+  try {
+    const r = await fetch(`${RECEIPT_BASE}/receipt/${encodeURIComponent(code)}`, { signal: AbortSignal.timeout(10000), headers: { "User-Agent": "Mozilla/5.0 (Linux; Android 13)", Accept: "text/html" } });
+    http = r.status; text = receiptText((await r.text()).slice(0, 400000));
+    if (!r.ok) note = "receipt page answered " + r.status;
+  } catch (e) { note = "could not open the receipt page: " + (e.cause?.code || e.name || e.message); }
+  const p = text ? parseReceipt(text, code, phone) : { codeFound: false, receiverOk: false, statusOk: false, ageOk: false, payerOk: false, amount: null, candidates: "", ok: false };
+  if (text && !p.candidates && !note) note = "unrecognised receipt layout";
+  const v = { ...p, http, note };
+  recent.set(code, { at: Date.now(), v });
+  await db.query("insert into receipt_checks(tx, phone, http, ok, code_found, receiver_ok, status_ok, amount, candidates, snippet, note, payer_ok, age_ok) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)",
+    [code, phone, http, p.ok, p.codeFound, p.receiverOk, p.statusOk, p.amount, p.candidates, text.slice(0, 600), note, p.payerOk, p.ageOk]).catch(console.error);
+  return v;
 }
 
 const app = express();
@@ -165,21 +233,32 @@ app.post("/redeem", async (req, res) => {
   try {
     if (PAYMENT_MODE !== "manual") return res.sendStatus(404);
     const phone = normPhone(req.body?.phone);
-    const tx = String(req.body?.tx || "").trim().toUpperCase();
+    const link = String(req.body?.link || "").slice(0, 300);
+    const tx = codeFrom(req.body?.tx, link) || String(req.body?.tx || "").trim().toUpperCase();
     if (!phone || !TX.test(tx)) return res.sendStatus(400);
     if ((await control(phone, 1e9)).blocked) return res.sendStatus(403);
     if (tries.size > 5000) tries.clear();
     const k = phone + Math.floor(Date.now() / 3600000);              // max 10 tries per hour per number
     tries.set(k, (tries.get(k) || 0) + 1);
     if (tries.get(k) > 10) return res.sendStatus(429);
-    const r = await db.query("update received set used=true where tx=$1 and not used returning amount", [tx]);
-    if (!r.rowCount) return res.sendStatus(404);                    // not received yet, or already used
+    let source = "manual";
+    let r = await db.query("update received set used=true where tx=$1 and not used returning amount", [tx]);   // 1) your collector phone saw it
+    if (!r.rowCount && RECEIPT_MODE !== "off" && CODE.test(tx)) {                                                // 2) open the official receipt
+      const known = await db.query("select used from received where tx=$1", [tx]);
+      if (!known.rowCount) {
+        const v = await checkReceipt(tx, phone);
+        if (RECEIPT_MODE === "on" && v.ok)
+          r = await db.query("insert into received(tx, amount, name, used) values($1,$2,'receipt',true) on conflict (tx) do nothing returning amount", [tx, v.amount]);
+        if (r.rowCount) source = "receipt";
+      }
+    }
+    if (!r.rowCount) return res.sendStatus(404);                    // not found yet, failed a check, or already used
     const amt = Number(r.rows[0].amount);
     const plan = [...PLANS].reverse().find((p) => p.price <= amt);  // biggest plan the amount covers
     if (!plan) { await db.query("update received set used=false where tx=$1", [tx]); return res.sendStatus(402); }
     await addDays(phone, plan.days, true);
-    await db.query("insert into ledger(phone, source, tx, amount, plan) values($1,'manual',$2,$3,$4)", [phone, tx, amt, plan.id]);
-    res.json({ ok: true, plan: plan.id });
+    await db.query("insert into ledger(phone, source, tx, amount, plan) values($1,$2,$3,$4,$5)", [phone, source, tx, amt, plan.id]);
+    res.json({ ok: true, plan: plan.id, source });
   } catch (e) { console.error(e); res.sendStatus(500); }
 });
 
@@ -238,6 +317,10 @@ app.get("/admin/api/payments", admin, async (_q, res) => {
   res.json({ now: Date.now(), paid: paid.rows, unclaimed: unclaimed.rows });
 });
 // Money your collector phone received that nobody claimed yet: give it to a crew by hand.
+app.get("/admin/api/receipts", admin, async (_q, res) => {
+  const r = await db.query("select tx, phone, floor(extract(epoch from at) * 1000)::float8 as at, http, ok, code_found, receiver_ok, status_ok, amount::float8 as amount, candidates, snippet, note, payer_ok, age_ok from receipt_checks order by id desc limit 60");
+  res.json({ mode: RECEIPT_MODE, rows: r.rows });
+});
 app.post("/admin/api/assign", admin, async (req, res) => {
   const phone = await findPhone(req.body?.phone), tx = String(req.body?.tx || "").toUpperCase();
   if (!phone) return res.status(404).json({ error: "number not found (type the full number)" });
